@@ -975,3 +975,156 @@
 /* A small ink mix gives large accent text AA contrast on warm paper. */
 :root:not(.dark) .accent { color:color-mix(in srgb, rgb(var(--accent)) 95%, rgb(var(--ink))); }
 :root:not(.dark) .footer-email::after { color:color-mix(in srgb, rgb(var(--accent)) 90%, rgb(var(--ink))); }
+
+/* ─── Services Wing (Additive Editorial Styles) ──────────────────────────── */
+.services-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.currency-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+.services-package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface) / 0.45);
+  padding: 36px;
+}
+.service-card-title {
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  margin: 20px 0 12px;
+}
+.service-price-block {
+  margin-top: 24px;
+  padding: 18px 0;
+  border-block: 1px solid rgb(var(--border));
+}
+.service-price {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.1;
+}
+.service-card-body {
+  margin-top: 24px;
+}
+.service-deliverables {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.service-deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.blueprint-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 40px 0;
+  border-top: 1px solid rgb(var(--border));
+  align-items: start;
+}
+.blueprint-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+}
+.blueprint-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+}
+.blueprint-flow li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border-left: 2px solid rgb(var(--border));
+  background: rgb(var(--surface) / 0.45);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.process-card {
+  border-top: 1px solid rgb(var(--border));
+  padding-top: 28px;
+}
+.process-card h3 {
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  margin: 14px 0 14px;
+}
+.faq-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: start;
+}
+.faq-item {
+  border-top: 1px solid rgb(var(--border));
+}
+.faq-item:last-child {
+  border-bottom: 1px solid rgb(var(--border));
+}
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.25;
+}
+.faq-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.faq-chevron.open {
+  transform: rotate(180deg);
+  color: rgb(var(--accent));
+}
+.faq-answer {
+  padding-bottom: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+.select-field option {
+  background: rgb(var(--background));
+  color: rgb(var(--ink));
+}
+@media (max-width: 960px) {
+  .services-package-grid,
+  .process-grid,
+  .faq-layout,
+  .blueprint-row {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    padding: 24px;
+  }
+}

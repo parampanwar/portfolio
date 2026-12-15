@@ -5,6 +5,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import LocalClock from "@/components/ui/LocalClock";
 const links = [
   ["Work", "/#work"],
+  ["Services", "/services"],
   ["About", "/#about"],
   ["Blog", "/blog"],
   ["Contact", "/contact"],

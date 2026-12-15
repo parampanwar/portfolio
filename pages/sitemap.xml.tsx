@@ -26,6 +26,11 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>${siteConfig.url}/services</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${siteConfig.url}/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

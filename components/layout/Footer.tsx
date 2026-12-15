@@ -27,6 +27,7 @@ export default function Footer() {
             <h3>Navigate</h3>
             {[
               ["Work", "/#work"],
+              ["Services", "/services"],
               ["About", "/#about"],
               ["Blog", "/blog"],
               ["Contact", "/contact"],

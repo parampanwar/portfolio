@@ -6,13 +6,14 @@ import {
   FaTrash, FaDownload, FaUpload, FaFilePdf, FaEye, FaSignOutAlt, FaPlus, FaCheck,
 } from "react-icons/fa";
 import {
-  FileText, PlusCircle, BookOpen, Eye, Pencil, ExternalLink, ArrowLeft, Image as ImageIcon, Copy, Briefcase,
+  FileText, PlusCircle, BookOpen, Eye, Pencil, ExternalLink, ArrowLeft, Image as ImageIcon, Copy, Briefcase, Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Navbar from "@/components/layout/Navbar";
 import { useAuth } from "@/hooks/useAuth";
 import CareerManager from "@/components/admin/CareerManager";
+import ServiceLeadsManager from "@/components/admin/ServiceLeadsManager";
 import { getAllPosts, type BlogMeta } from "@/lib/blog";
 import { siteConfig } from "@/data/portfolio";
 import { formatDate, slugify } from "@/lib/utils";
@@ -795,7 +796,7 @@ export default function AdminPage({
   resumeDownloads,
 }: Props) {
   const { user, logout, loading } = useAuth(true);
-  const [tab, setTab] = useState<"career" | "blog" | "resume">("career");
+  const [tab, setTab] = useState<"career" | "leads" | "blog" | "resume">("career");
   const router = useRouter();
 
   useEffect(() => {
@@ -854,8 +855,8 @@ export default function AdminPage({
 
             {/* Navigation Tabs & Logout in Top Bar */}
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex bg-slate-200/80 p-1.5 rounded-2xl border border-slate-300 gap-1.5 shadow-inner">
-                {(["career", "blog", "resume"] as const).map((t) => (
+              <div className="flex flex-wrap bg-slate-200/80 p-1.5 rounded-2xl border border-slate-300 gap-1.5 shadow-inner">
+                {(["career", "leads", "blog", "resume"] as const).map((t) => (
                   <button
                     key={t}
                     onClick={() => setTab(t)}
@@ -869,6 +870,11 @@ export default function AdminPage({
                       <span className="flex items-center gap-2.5">
                         <Briefcase size={20} className={tab === "career" ? "text-blue-600" : "text-slate-500"} />
                         <span>Career Management</span>
+                      </span>
+                    ) : t === "leads" ? (
+                      <span className="flex items-center gap-2.5">
+                        <Sparkles size={20} className={tab === "leads" ? "text-orange-600" : "text-slate-500"} />
+                        <span>Service Leads</span>
                       </span>
                     ) : t === "blog" ? (
                       <span className="flex items-center gap-2.5">
@@ -895,7 +901,7 @@ export default function AdminPage({
           </div>
 
           {/* Stats row - only shown for blog & resume tabs */}
-          {tab !== "career" && (
+          {tab !== "career" && tab !== "leads" && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {[
                 { label: "Blog posts", value: initialPosts.length, color: "text-blue-600" },
@@ -920,6 +926,8 @@ export default function AdminPage({
           >
             {tab === "career" ? (
               <CareerManager />
+            ) : tab === "leads" ? (
+              <ServiceLeadsManager />
             ) : tab === "blog" ? (
               <BlogManager posts={initialPosts} />
             ) : (
